@@ -9,13 +9,14 @@ pkgs.mkShell {
   env = smritiEnv;
 
   shellHook = ''
-    # Hydrate node_modules/@kolu/surface from the nix store. Hydration
+    # Hydrate node_modules/@kolu/* from the nix store. The (src dest) pairs
+    # come from SMRITI_KOLU_HYDRATE_ARGS (derived from pkgs.koluPackages),
+    # unquoted so word-splitting feeds the variadic script. Hydration
     # strategy lives in scripts/hydrate-kolu-packages.sh — one script,
     # three callers (this shellHook, the just `install` recipe, and the
     # smriti build derivation's postBunNodeModulesInstallPhase).
     if root=$(git rev-parse --show-toplevel 2>/dev/null); then
-      (cd "$root" && sh scripts/hydrate-kolu-packages.sh \
-        "$SMRITI_KOLU_SURFACE" @kolu/surface)
+      (cd "$root" && sh scripts/hydrate-kolu-packages.sh $SMRITI_KOLU_HYDRATE_ARGS)
     fi
   '';
 

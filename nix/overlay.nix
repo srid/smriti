@@ -1,13 +1,18 @@
 # Exposes the kolu workspace package(s) smriti consumes as Nix-store sources.
 #
-# One leaf today (surface). A second arrival is a one-line addition:
-# `kolu-foo = mkKoluPackage "foo";`. The factory keeps the recipe
-# single-sourced; the per-leaf overlay entry keeps each package's
-# volatility axis independently encapsulated.
+# `koluPackages` is the single source of truth for *which* @kolu/* packages
+# smriti consumes. Adding a second leaf is a one-line addition to that list:
+# `koluPackages = [ "surface" "foo" ];`. The factory keeps the recipe
+# single-sourced; env.nix derives the hydration manifest from the same list,
+# so adding a package touches exactly this one place.
 final: _prev:
 let
   mkKoluPackage = import ./packages/kolu-package.nix { pkgs = final; };
+  koluPackages = [ "surface" ];
 in
 {
-  kolu-surface = mkKoluPackage "surface";
+  inherit koluPackages;
 }
+  // builtins.listToAttrs (map
+  (name: { name = "kolu-${name}"; value = mkKoluPackage name; })
+  koluPackages)

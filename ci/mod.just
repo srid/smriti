@@ -18,12 +18,12 @@ default: nix check fmt-check test bun-nix-fresh
 
 # Single per-platform `bun install` + @kolu hydrate. Funnel every bun consumer
 # through this node so concurrent installs against the same workspace don't
-# race. The hydrate call is wrapped in `sh -c '...'` so `$SMRITI_KOLU_SURFACE`
-# expands inside the nix-develop shell that exports it.
+# race. The hydrate call is wrapped in `sh -c '...'` so `$SMRITI_KOLU_HYDRATE_ARGS`
+# expands inside the nix-develop shell that exports it; unquoted so word-
+# splitting feeds the variadic script one (src dest) pair per @kolu package.
 install:
     {{ nix_shell }} bun install
-    {{ nix_shell }} sh -c 'sh scripts/hydrate-kolu-packages.sh \
-      "$SMRITI_KOLU_SURFACE" @kolu/surface'
+    {{ nix_shell }} sh -c 'sh scripts/hydrate-kolu-packages.sh $SMRITI_KOLU_HYDRATE_ARGS'
 
 # Build the wrapped server (and its transitive flake outputs).
 nix:

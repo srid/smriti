@@ -9,8 +9,15 @@
 # Client bundling: re-uses `packages/app/src/server/build.ts` — the same
 # TS code path the dev server invokes when SMRITI_DIST_DIR is unset.
 # One bundle pipeline; two callers.
-{ stdenv, lib, bun, bun2nix, kolu-surface }:
+{ stdenv, lib, bun, bun2nix, pkgs, koluPackages }:
 let
+  # Same Nix-derived (src dest) pairs the dev shell / just install feed the
+  # hydration script (see nix/env.nix). Driven off the single `koluPackages`
+  # list so adding a @kolu package never touches this derivation.
+  koluHydrateArgs = lib.concatMapStringsSep " "
+    (name: "${pkgs."kolu-${name}"} @kolu/${name}")
+    koluPackages;
+
   src = lib.fileset.toSource {
     root = ../../..;
     fileset = lib.fileset.unions [
@@ -43,9 +50,9 @@ stdenv.mkDerivation {
     bunNix = ../../../bun.nix;
   };
 
-  # Hoisted linker matches `bunfig.toml`: @kolu/surface (hydrated below)
-  # needs to resolve its transitive deps (@orpc/*, zod, solid-js) from the
-  # workspace-root node_modules, not from an isolated per-package tree.
+  # Hoisted linker matches `bunfig.toml`: the @kolu/* packages (hydrated
+  # below) need to resolve their transitive deps (@orpc/*, zod, solid-js)
+  # from the workspace-root node_modules, not an isolated per-package tree.
   bunInstallFlags = [ "--linker=hoisted" ];
 
   # The fixupPhase walks node_modules and patches shebangs / ELF. For a
@@ -54,13 +61,12 @@ stdenv.mkDerivation {
   dontFixup = true;
   dontPatchShebangs = true;
 
-  # @kolu/surface is NOT in bun.lock — it's a Nix-store source supplied by
-  # the overlay (same hydration strategy as `shell.nix`'s shellHook and the
-  # `just install` recipe). Drop the copy in *after* bun install populates
-  # node_modules, otherwise bun install would overwrite our copy.
+  # The @kolu/* packages are NOT in bun.lock — they're Nix-store sources
+  # supplied by the overlay (same hydration strategy as `shell.nix`'s
+  # shellHook and the `just install` recipe). Drop the copies in *after* bun
+  # install populates node_modules, otherwise it would overwrite them.
   postBunNodeModulesInstallPhase = ''
-    sh scripts/hydrate-kolu-packages.sh \
-      ${kolu-surface} @kolu/surface
+    sh scripts/hydrate-kolu-packages.sh ${koluHydrateArgs}
   '';
 
   # Skip the hook's default `bun build --compile` invocation — that flag

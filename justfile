@@ -9,16 +9,16 @@ mod ci 'ci/mod.just'
 default:
     @just --list
 
-# The hydrate call is wrapped in `sh -c '...'` so `$SMRITI_KOLU_SURFACE`
+# The hydrate call is wrapped in `sh -c '...'` so `$SMRITI_KOLU_HYDRATE_ARGS`
 # expands *inside* the nix-develop shell that exports it, not by just's outer
 # shell (which runs under `set -u` and errors on the unset var if the user
-# invokes `just install` from a non-direnv terminal).
+# invokes `just install` from a non-direnv terminal). Unquoted so word-
+# splitting feeds the variadic script one (src dest) pair per @kolu package.
 
-# Install bun deps and hydrate @kolu/surface from the nix store.
+# Install bun deps and hydrate @kolu/* from the nix store.
 install:
     {{ nix_shell }} bun install
-    {{ nix_shell }} sh -c 'sh scripts/hydrate-kolu-packages.sh \
-      "$SMRITI_KOLU_SURFACE" @kolu/surface'
+    {{ nix_shell }} sh -c 'sh scripts/hydrate-kolu-packages.sh $SMRITI_KOLU_HYDRATE_ARGS'
 
 # Boot the server with hot-reload → http://localhost:7721
 dev *args: install
