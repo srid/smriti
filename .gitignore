@@ -2,3 +2,19 @@
 
 # APM dependencies
 /apm_modules/
+
+# Build artifacts and dependencies
+node_modules/
+dist/
+
+# Nix
+/result
+/result-*
+
+# justci transient state
+/.ci/
+/.worktrees
+
+# Review-debate scratch (codex-debate / lens-debate)
+/.codex-debate/
+/.lens-debate/
