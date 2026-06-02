@@ -9,14 +9,11 @@
 # Client bundling: re-uses `packages/app/src/server/build.ts` — the same
 # TS code path the dev server invokes when SMRITI_DIST_DIR is unset.
 # One bundle pipeline; two callers.
-{ stdenv, lib, bun, bun2nix, pkgs, koluPackages }:
+{ stdenv, lib, bun, bun2nix, pkgs }:
 let
-  # Same Nix-derived (src dest) pairs the dev shell / just install feed the
-  # hydration script (see nix/env.nix). Driven off the single `koluPackages`
-  # list so adding a @kolu package never touches this derivation.
-  koluHydrateArgs = lib.concatMapStringsSep " "
-    (name: "${pkgs."kolu-${name}"} @kolu/${name}")
-    koluPackages;
+  # (src dest) pairs for hydrate-kolu-packages.sh — computed by env.nix and
+  # reused here so the formula stays in exactly one place.
+  koluHydrateArgs = (import ../../env.nix { inherit pkgs; }).SMRITI_KOLU_HYDRATE_ARGS;
 
   src = lib.fileset.toSource {
     root = ../../..;
