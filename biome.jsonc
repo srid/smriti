@@ -1,0 +1,58 @@
+// Biome v2 is the sole formatter + linter for TypeScript/JSON/CSS; *.nix is
+// handled by nixpkgs-fmt. Defaults follow kolu's conventions (2-space,
+// 80-column, double quotes, semicolons, trailing commas) so the two
+// codebases read the same.
+{
+  "$schema": "https://biomejs.dev/schemas/2.4.7/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "ignoreUnknown": true,
+    "includes": [
+      "**",
+      // Deployed third-party agent assets (skills, hooks, settings) — authored
+      // upstream, not linted here.
+      "!.claude",
+      "!apm.lock.yaml",
+      // Claude Code dynamic-workflow scripts use top-level return/await and
+      // runtime-injected globals — not valid standalone ES modules.
+      "!**/*.workflow.js",
+      "!**/dist",
+      "!**/node_modules",
+      "!apm_modules",
+      // Generated lockfile-derived nix expression.
+      "!bun.nix",
+      "!**/*.lock",
+      // Plan/design artifacts, not shipping code.
+      "!docs/plans"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 80
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "double",
+      "semicolons": "always",
+      "trailingCommas": "all",
+      "arrowParentheses": "always"
+    }
+  },
+  "json": {
+    "formatter": {
+      "enabled": true
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "recommended": true
+    }
+  }
+}

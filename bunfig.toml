@@ -1,0 +1,7 @@
+# Hoist workspace dependencies to root node_modules. @kolu/surface's source
+# (cp'd from the nix store into node_modules/@kolu/surface by the shellHook)
+# needs @orpc/*, zod, and solid-js resolvable from one node_modules. The
+# isolated linker would leave each workspace package's deps in its own
+# node_modules — surface would resolve nothing from root.
+[install]
+linker = "hoisted"
