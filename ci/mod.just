@@ -10,20 +10,16 @@ set working-directory := '..'
 # the project's dev tools on PATH. Skipped when already inside the shell.
 nix_shell := if env('IN_NIX_SHELL', '') != '' { '' } else { 'nix develop --accept-flake-config -c' }
 
+# Single-source the `install` recipe (shared with the root justfile). Funnels
+# every bun consumer through one node so concurrent installs against the same
+# workspace don't race.
+import '../install.just'
+
 # Pipeline root: every recipe in the reachable closure becomes a CI node.
 # Single linux lane today; add [macos] once a darwin host is routed.
 [linux]
 [metadata("ci")]
 default: nix check fmt-check test bun-nix-fresh
-
-# Single per-platform `bun install` + @kolu hydrate. Funnel every bun consumer
-# through this node so concurrent installs against the same workspace don't
-# race. The hydrate call is wrapped in `sh -c '...'` so `$SMRITI_KOLU_HYDRATE_ARGS`
-# expands inside the nix-develop shell that exports it; unquoted so word-
-# splitting feeds the variadic script one (src dest) pair per @kolu package.
-install:
-    {{ nix_shell }} bun install
-    {{ nix_shell }} sh -c 'sh scripts/hydrate-kolu-packages.sh $SMRITI_KOLU_HYDRATE_ARGS'
 
 # Build the wrapped server (and its transitive flake outputs).
 nix:
