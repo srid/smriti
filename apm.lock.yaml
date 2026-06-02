@@ -1,0 +1,114 @@
+lockfile_version: '1'
+generated_at: '2026-06-02T17:37:40.871365+00:00'
+apm_version: 0.16.1
+dependencies:
+- repo_url: anthropics/skills
+  host: github.com
+  resolved_commit: da20c92503b2e8ff1cf28ca81a0df4673debdbf7
+  virtual_path: skills/frontend-design
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .claude/skills/frontend-design
+  content_hash: sha256:063a0e6448123cd359ad0044cc46b0e490cc7964d45ef4bb9fd842bd2ffbca67
+- repo_url: juspay/kolu
+  host: github.com
+  resolved_commit: 5129ea94f0218214f7bfd1aa5a9dbf59fae7a9db
+  virtual_path: .apm/skills/be
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .claude/skills/be
+  content_hash: sha256:051cba8bc29d765748a8d6b0815d82bfb5399d1507ca6863eed0f4b7372d15ee
+- repo_url: juspay/kolu
+  host: github.com
+  resolved_commit: 5129ea94f0218214f7bfd1aa5a9dbf59fae7a9db
+  virtual_path: .apm/skills/codex-debate
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .claude/skills/codex-debate
+  content_hash: sha256:538f512df68cb97f9e65c7c4f12284006eb521a593527da1d28c2a614111c0bb
+- repo_url: juspay/kolu
+  host: github.com
+  resolved_commit: 5129ea94f0218214f7bfd1aa5a9dbf59fae7a9db
+  virtual_path: .apm/skills/evidence
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .claude/skills/evidence
+  content_hash: sha256:5e646545b1b989cac3c0b42561c40bfdbcc40916f3a803e127fe29023639590a
+- repo_url: juspay/kolu
+  host: github.com
+  resolved_commit: 5129ea94f0218214f7bfd1aa5a9dbf59fae7a9db
+  virtual_path: .apm/skills/lens-debate
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .claude/skills/lens-debate
+  content_hash: sha256:8cf9a451d0e95fb6bab42d52ee1cd0be5c6e48b8b62c209f2fa16bf27c084960
+- repo_url: juspay/nix-chrome-devtools-mcp
+  host: github.com
+  resolved_commit: a202612693800c9d9ac9035ca0df80f2e92ded3b
+  package_type: apm_package
+  deployed_files:
+  - .claude/skills/nix-chrome-devtools-mcp
+  content_hash: sha256:51308bd8cc8b6ae24781a77b67a7c8140bdea5d793e35427e7b8fcbeb0662074
+- repo_url: juspay/project-unknown
+  host: github.com
+  resolved_commit: 27c4973ae3837eaa54b0439faa5346a3320ac379
+  package_type: apm_package
+  deployed_files:
+  - .claude/skills/pu
+  content_hash: sha256:3694a4feafcb2a8e33364e0eacd9ef5ab37f893733769570e2f18e4eb13ae3c8
+- repo_url: juspay/skills
+  host: github.com
+  resolved_commit: e5791cf388499456c8083a1667ecc1bd6c35fe2c
+  virtual_path: skills/nix-justfile
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .claude/skills/nix-justfile
+  content_hash: sha256:8f48e067e59da48c3ac90b4e2228ebb4ecfd988375b40efe831339d9a493accd
+- repo_url: juspay/skills
+  host: github.com
+  resolved_commit: e5791cf388499456c8083a1667ecc1bd6c35fe2c
+  virtual_path: skills/nix-typescript
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .claude/skills/nix-typescript
+  content_hash: sha256:67ff7ce606ad0378af382ad6cb84d9853bf70ec52d6fe40ed6b6f82ecd2c48c3
+- repo_url: srid/agency
+  host: github.com
+  resolved_commit: 6d53751b5fb42cc2c55b9072b314f3cdd0449ecb
+  resolved_ref: master
+  package_type: apm_package
+  deployed_files:
+  - .claude/agents/hickey.md
+  - .claude/agents/lowy.md
+  - .claude/hooks/agency/scripts/do-stop-guard.sh
+  - .claude/rules/apm-sources.md
+  - .claude/skills/code-police
+  - .claude/skills/do
+  - .claude/skills/elegance
+  - .claude/skills/fact-check
+  - .claude/skills/forge-pr
+  - .claude/skills/hickey
+  - .claude/skills/lowy
+  - .claude/skills/ralph
+  - .claude/skills/talk
+  deployed_file_hashes:
+    .claude/agents/hickey.md: sha256:10d9a4350a85752dc6658af8e0efb3d8be41803a2b6c73464e3d5b7a840435ad
+    .claude/agents/lowy.md: sha256:05aff7f6a91149a42c1fb9a3ca382a6f77bc39ac8a8d45436d443dd3349fb11e
+    .claude/hooks/agency/scripts/do-stop-guard.sh: sha256:cb033f86c15ffd3d09d8e4b74a61f55a70def4cc4131cc013b7368a2d23f3f33
+    .claude/rules/apm-sources.md: sha256:0d34f182279b93803855bd7f7b27a57e7cf3117ce4291d31a46294c629ee75d5
+  content_hash: sha256:703dc7eb1a510ab80f5daa4cd7d9997ed1c748cb0942ff3ced88ac7bd062944b
+mcp_servers:
+- chrome-devtools
+mcp_configs:
+  chrome-devtools:
+    name: chrome-devtools
+    transport: stdio
+    registry: false
+    command: .agents/skills/nix-chrome-devtools-mcp/bin/serve
