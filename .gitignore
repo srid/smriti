@@ -14,3 +14,7 @@ dist/
 # justci transient state
 /.ci/
 /.worktrees
+
+# Review-debate scratch (codex-debate / lens-debate)
+/.codex-debate/
+/.lens-debate/
